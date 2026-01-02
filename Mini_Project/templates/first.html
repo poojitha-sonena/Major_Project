@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Coronary Heart Disease Prediction</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="../static/img/favicon.png" rel="icon">
+  <link href="../static/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="../static/vendor/animate.css/animate.min.css" rel="stylesheet">
+  <link href="../static/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../static/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../static/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="../static/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="../static/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="../static/css/style.css" rel="stylesheet">
+
+  
+</head>
+
+<body>
+  
+
+
+  
+
+  <!-- ======= Header ======= -->
+  <header class="header">
+    <div class="logo">
+        <div class="logo-icon"></div>
+        <span class="logo-text">OculoCardio AI</span>
+    </div>
+    <nav class="nav-links">
+        <a href="{{ url_for('first')}}">Home</a>
+        <a href="{{ url_for('login')}}">Login</a>
+    </nav>
+</header>
+
+<style>
+  /* Remove all backgrounds */
+  #header {
+    background: transparent !important;
+    padding: 20px 0;
+  }
+
+  /* Position navigation at top-right */
+  #header .container-xl {
+    justify-content: flex-end !important;
+    padding-right: 20px;
+  }
+
+  /* Style navigation links */
+  .navbar .nav-link {
+    color: #fff !important;
+    margin-left: 30px;
+    font-size: 0.9rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+  }
+
+  .navbar .nav-link:hover {
+    color: #ffd700 !important;
+    transform: translateY(-2px);
+  }
+
+  /* Mobile menu button */
+  .mobile-nav-toggle {
+    color: #fff !important;
+    right: 20px !important;
+  }
+
+  /* Remove list styling */
+  .navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>
+<style>
+  /* Remove header border line */
+  #header {
+    border-bottom: none !important;
+    box-shadow: none !important;
+  }
+
+  /* If using ::after pseudo-element for the line */
+  #header::after {
+    content: none !important;
+  }
+</style>
+<style>
+  :root {
+      --retina-purple: #4A306D;
+      --cardio-red: #C44536;
+      --neural-blue: #2C3E50;
+      --medical-teal: #0E9AA7;
+  }
+
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+  }
+
+  body {
+      background: linear-gradient(45deg, 
+          rgba(74,48,109,0.95) 0%, 
+          rgba(44,62,80,0.95) 100%), 
+          url('retina-pattern.png');
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-size: cover;
+  }
+
+  .header {
+      padding: 1.5rem 5%;
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+  }
+
+  .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+  }
+
+  .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(45deg, var(--cardio-red), var(--retina-purple));
+      border-radius: 50%;
+      position: relative;
+  }
+
+  .logo-icon::after {
+      content: '';
+      position: absolute;
+      width: 60%;
+      height: 60%;
+      border: 2px solid white;
+      border-radius: 50%;
+      top: 20%;
+      left: 20%;
+  }
+
+  .logo-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, var(--retina-purple), var(--cardio-red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links {
+      display: flex;
+      gap: 2rem;
+  }
+
+  .nav-links a {
+      text-decoration: none;
+      color: var(--neural-blue);
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+  }
+
+  .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: var(--medical-teal);
+      transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover::after {
+      width: 100%;
+  }
+
+  .login-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+  }
+
+  .login-card {
+      background: rgba(255, 255, 255, 0.98);
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 450px;
+      position: relative;
+      overflow: hidden;
+  }
+
+  .login-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(
+          transparent 20deg, 
+          var(--medical-teal) 180deg, 
+          transparent 200deg
+      );
+      animation: scan 8s linear infinite;
+  }
+
+  @keyframes scan {
+      100% { transform: rotate(360deg); }
+  }
+
+  .login-content {
+      position: relative;
+      z-index: 1;
+  }
+
+  .login-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: var(--neural-blue);
+  }
+
+  .login-title h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(45deg, var(--retina-purple), var(--cardio-red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+  }
+
+  .login-title p {
+      color: var(--neural-blue);
+      font-size: 0.9rem;
+  }
+
+  .input-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+  }
+
+  .input-group i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--medical-teal);
+  }
+
+  .input-group input {
+      width: 100%;
+      padding: 12px 20px 12px 40px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.9);
+  }
+
+  .input-group input:focus {
+      border-color: var(--medical-teal);
+      box-shadow: 0 0 8px rgba(14, 154, 167, 0.2);
+  }
+
+  .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(45deg, var(--retina-purple), var(--cardio-red));
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+  }
+
+  .login-btn:hover {
+      transform: translateY(-2px);
+  }
+
+  .medical-disclaimer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--neural-blue);
+      opacity: 0.8;
+  }
+
+  @media (max-width: 768px) {
+      .header {
+          flex-direction: column;
+          gap: 1rem;
+          padding: 1rem;
+      }
+
+      .login-card {
+          padding: 2rem;
+          margin: 1rem;
+      }
+  }
+</style>
+
+  <!-- ======= Hero Section ======= -->
+  
+   
+  <section id="hero" class="d-flex align-items-center">
+    <div class="container position-relative text-center text-lg-start" data-aos="zoom-in" data-aos-delay="100">
+      <div class="row">
+        <div class="col-lg-8">
+          <h1>Coronary Heart Diseases Prediction with Ocular photoreceptor layer analysis</h1>
+          <!--
+          <div class="btns">
+            <a href="#about" class="btn-menu animated fadeInUp scrollto">Abstract</a>
+           
+          </div>
+          -->
+        </div>
+        
+
+      </div>
+    </div>
+  </section><!-- End Hero -->
+
+  <main id="main">
+
+    <!-- ======= About Section ======= -->
+    <!--
+    <section id="about" class="about">
+      <div class="container" data-aos="fade-up">
+
+        <div class="row">
+          <div class="col-lg-6 order-1 order-lg-2" data-aos="zoom-in" data-aos-delay="100">
+            
+          </div>
+         <div class="col-lg-4 ml-auto" style="margin-left:360px;">
+            			 </div>
+			 </br>
+			 </br>
+            <p >
+             ABSTRACT
+- The Ocular photoreceptor layer in the eye shares vascular characteristics with the heart, and subtle changes in the blood vessels in the photoreceptor layer reflects cardiovascular abnormalities. A pre-trained Convolutional Neural Network (CNN) model is used for classifying photoreceptor layer images into various risk categories, ranging from "Healthy" to "High Risk." 
+            </p>
+             
+          
+        </div>
+
+      </div>
+    -->
+     
+
+   
+
+   
+  <!-- ======= Footer ======= -->
+  <!-- End Footer -->
+
+   
+
+  <!-- Vendor JS Files -->
+  <script src="../static/vendor/aos/aos.js"></script>
+  <script src="../static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="../static/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="../static/vendor/php-email-form/validate.js"></script>
+  <script src="../static/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="../static/js/main.js"></script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

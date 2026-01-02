@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coronary Heart Diseases prediction using Ocular photoreceptor layer analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --retina-purple: #4A306D;
+            --cardio-red: #C44536;
+            --neural-blue: #2C3E50;
+            --medical-teal: #0E9AA7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(45deg, 
+                rgba(74,48,109,0.95) 0%, 
+                rgba(44,62,80,0.95) 100%), 
+                url('retina-pattern.png');
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-size: cover;
+        }
+
+        .header {
+            padding: 1.5rem 5%;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--cardio-red), var(--retina-purple));
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 60%;
+            border: 2px solid white;
+            border-radius: 50%;
+            top: 20%;
+            left: 20%;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--retina-purple), var(--cardio-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--neural-blue);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--medical-teal);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .login-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                transparent 20deg, 
+                var(--medical-teal) 180deg, 
+                transparent 200deg
+            );
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            100% { transform: rotate(360deg); }
+        }
+
+        .login-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--neural-blue);
+        }
+
+        .login-title h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, var(--retina-purple), var(--cardio-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-title p {
+            color: var(--neural-blue);
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--medical-teal);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 20px 12px 40px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .input-group input:focus {
+            border-color: var(--medical-teal);
+            box-shadow: 0 0 8px rgba(14, 154, 167, 0.2);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, var(--retina-purple), var(--cardio-red));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .medical-disclaimer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--neural-blue);
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .login-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <span class="logo-text">OculoCardio AI</span>
+        </div>
+        <nav class="nav-links">
+            <a href="{{ url_for('first')}}">Home</a>
+            <a href="{{ url_for('login')}}">Login</a>
+        </nav>
+    </header>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-content">
+                <div class="login-title">
+                    <h1>Coronary Heart Disease prediction using Ocular photoreceptor layer analysis</h1>
+                    
+                </div>
+                <form>
+                    <div class="input-group">
+                        <i class="fas fa-eye"></i>
+                        <input type="text" id="uname" placeholder="Clinician ID" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-heartbeat"></i>
+                        <input type="password" id="pwd" placeholder="Access Key" required>
+                    </div>
+                    <button type="button" class="login-btn" onclick="login()">
+                        <i class="fas fa-microscope"></i> Authenticate
+                    </button>
+                </form>
+                <p class="medical-disclaimer">
+                  This is a Deep Learning-based analysis — please consult a medical professional for advice
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function login(){
+            var uname = document.getElementById("uname").value;
+            var pwd = document.getElementById("pwd").value;
+
+            if(uname == "saketh" && pwd == "22241A6777") {
+                window.location = "{{url_for('upload')}}";
+                return false;
+            } else {
+                alert("Invalid credentials. Please verify your institution access rights.");
+            }
+        }
+    </script>
+</body>
+</html>
